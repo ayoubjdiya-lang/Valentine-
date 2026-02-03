@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Majdoline 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #ffb3d9);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      color: #333;
+    }
+
+    h1 {
+      margin-top: 50px;
+      color: #e91e63;
+      font-size: 3em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .images {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 30px 0;
+      gap: 20px;
+    }
+
+    .images img {
+      width: 180px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .images img:hover {
+      transform: scale(1.05);
+    }
+
+    .buttons {
+      margin-top: 50px;
+      position: relative;
+      height: 250px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff4081, #e91e63);
+      color: white;
+    }
+
+    #yes:hover {
+      background: linear-gradient(45deg, #e91e63, #c2185b);
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: linear-gradient(45deg, #757575, #424242);
+      color: white;
+      position: absolute;
+    }
+
+    #no:hover {
+      background: linear-gradient(45deg, #424242, #212121);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 30px;
+      animation: fall 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .celebration {
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will You Be My Valentine? 💕</h1>
+
+  <div class="images">
+    <!-- High-quality romantic images from Unsplash (free to use) -->
+    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Romantic Couple">
+    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Love and Hearts">
+  </div>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😈</button>
+  </div>
+
+  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Function to move the "No" button randomly on hover
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Function to handle "Yes" click: play music, change content, start confetti
+    function yesClick() {
+      const music = document.getElementById("music");
+      music.play().catch(error => console.log("Audio play failed:", error)); // Handle autoplay restrictions
+
+      // Replace body content with celebration
+      document.body.innerHTML = `
+        <div class="celebration">
+          <h1>🎉 YAAAAAY! 🎉</h1>
+          <p style="font-size:28px; color:#e91e63; margin:20px 0;">
+            Majdoline 💖<br><br>
+            I love you so much! 🥹😍<br>
+            You are my Valentine forever 💘<br>
+            Always and forever ❤️
+          </p>
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" width="250" style="border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.2);">
+        </div>
+      `;
+      startConfetti();
+    }
+
+    // Function to create and animate confetti
+    function startConfetti() {
+      const emojis = ["💖", "🎉", "🥰", "💘", "😍", "❤️", "🌸", "✨"];
+      for (let i = 0; i < 100; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        conf.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(conf);
+      }
+    }
+  </script>
+
+</body>
+</html>
